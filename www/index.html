@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pi Hub</title>
+<style>
+html,body{margin:0;height:100%;background:#0f172a;color:#e2e8f0;font:16px -apple-system,sans-serif}
+.box{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.logo{font-size:56px}h1{margin:8px 0 4px}p{color:#94a3b8;max-width:320px;line-height:1.5}
+button{margin-top:16px;padding:12px 22px;border:0;border-radius:12px;background:#38bdf8;color:#04121c;font:700 16px -apple-system,sans-serif}
+</style></head><body><div class="box">
+<div class="logo">🛰️</div><h1>Pi Hub</h1>
+<p id="msg">Подключаюсь к Raspberry Pi…</p>
+<button id="retry" hidden>Повторить</button>
+</div>
+<script>
+// Сначала домашний адрес (быстрее), потом Tailscale. Адреса можно поменять здесь.
+var HOSTS = ["http://192.168.178.43:8099", "http://100.81.148.110:8099"];
+function probe(base, ms) {
+  return new Promise(function (resolve) {
+    var done = false, t = setTimeout(function () { if (!done) { done = true; resolve(false); } }, ms);
+    fetch(base + "/api/session", { mode: "no-cors", cache: "no-store" })
+      .then(function () { if (!done) { done = true; clearTimeout(t); resolve(true); } })
+      .catch(function () { if (!done) { done = true; clearTimeout(t); resolve(false); } });
+  });
+}
+async function go() {
+  document.getElementById("retry").hidden = true;
+  document.getElementById("msg").textContent = "Подключаюсь к Raspberry Pi…";
+  for (var i = 0; i < HOSTS.length; i++) {
+    if (await probe(HOSTS[i], 3500)) { location.replace(HOSTS[i] + "/"); return; }
+  }
+  document.getElementById("msg").textContent = "Нет связи с Pi Hub. Включите Tailscale на телефоне или подключитесь к домашней сети Wi-Fi.";
+  document.getElementById("retry").hidden = false;
+}
+document.getElementById("retry").onclick = go;
+go();
+</script></body></html>
