@@ -1,0 +1,13 @@
+{
+  "appId": "com.pihub.app",
+  "appName": "Pi Hub",
+  "webDir": "www",
+  "server": {
+    "cleartext": true,
+    "allowNavigation": ["192.168.178.43", "100.81.148.110", "100.68.155.40"]
+  },
+  "ios": {
+    "backgroundColor": "#0f172a",
+    "contentInset": "never"
+  }
+}

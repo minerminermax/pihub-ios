@@ -1,0 +1,11 @@
+{
+  "name": "pi-hub-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS-оболочка для Pi Hub",
+  "dependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}
